@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Project CHIP Authors
+#
+# Minimal Pigweed environment overrides for local ESP32 GN builds.
+#
+# The full Matter bootstrap flow normally generates this file via Pigweed
+# environment setup. This local port only needs enough state for GN parsing
+# and GCC-based ESP32 builds, so keep the override intentionally small.
+
+declare_args() {
+  # Pigweed's root .gn references this variable unconditionally to construct
+  # a pip cache search path. Point it at a stable in-repo location so GN can
+  # parse without requiring a separate Pigweed bootstrap environment.
+  pw_env_setup_CIPD_MSRV_PYTHON = "//third_party/connectedhomeip/third_party/pigweed/repo"
+}
